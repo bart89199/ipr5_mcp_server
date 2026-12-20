@@ -376,3 +376,5 @@ d1e52ef8e528   ipr-mcp-mcp   "python ./server.py …"   29 seconds ago   Up 26 s
 
 ![](starter/img/vscode-mcp-settings.png)
 ![](starter/img/vscode-mcp-config.png)
+
+![](starter/img/class.jpg)
