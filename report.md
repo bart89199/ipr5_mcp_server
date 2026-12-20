@@ -146,6 +146,7 @@ curl --header "Content-Type: application/json" \
 ## 6. Поиск аудитории на localhost
 
 - Вывод тестов:
+
 ```
 batr@MacBook-Pro-batr starter % .venv/bin/python -m unittest discover -s tests -v
 test_all_clubs (test_lookup.LookupTests.test_all_clubs) ... ok
@@ -162,6 +163,7 @@ OK
 - Список инструментов после регистрации поиска:
 
 `tools/list`:
+
 ```json
 {
   "jsonrpc": "2.0",
@@ -248,7 +250,8 @@ curl --header "Content-Type: application/json" \
   }' http://127.0.0.1:8000/mcp
 ```
 
-Ответ: 
+Ответ:
+
 ```json
 {
   "jsonrpc": "2.0",
@@ -289,7 +292,8 @@ curl --header "Content-Type: application/json" \
   }' http://127.0.0.1:8000/mcp
 ```
 
-Ответ: 
+Ответ:
+
 ```json
 {
   "jsonrpc": "2.0",
@@ -314,7 +318,45 @@ curl --header "Content-Type: application/json" \
 ## 8. Контейнер на ВМ
 
 - Мои команды сборки и запуска:
+
+`sudo docker compose up`
+
+![](starter/img/composeup.png)
+
 - Вывод одного сеанса на ВМ: `docker ps`, список инструментов и вызов поиска с результатом:
+
+1. `sudo docker ps`:
+
+```
+CONTAINER ID   IMAGE         COMMAND                  CREATED          STATUS          PORTS                      NAMES
+d1e52ef8e528   ipr-mcp-mcp   "python ./server.py …"   29 seconds ago   Up 26 seconds   127.0.0.1:8000->8000/tcp   ipr-mcp-mcp-1
+```
+
+![](starter/img/dockerps.png)
+
+2. `tools/list`:
+
+`{"jsonrpc":"2.0","id":2,"result":{"tools":[{"description":"Проверить связь с сервером","inputSchema":{"properties":{},"type":"object","title":"pingArguments"},"name":"ping","outputSchema":{"properties":{"result":{"title":"Result","type":"string"}},"required":["result"],"type":"object","title":"pingOutput"}},{"description":"Найти аудиторию клуба по точному идентификатору","inputSchema":{"properties":{"club_id":{"title":"Club Id","type":"string"}},"required":["club_id"],"type":"object","title":"lookup_club_roomArguments"},"name":"lookup_club_room","outputSchema":{"properties":{"result":{"title":"Result","type":"string"}},"required":["result"],"type":"object","title":"lookup_club_roomOutput"}}]}}`
+
+![](starter/img/tools.png)
+
+3. `orbit`:
+
+`{"jsonrpc":"2.0","id":4,"result":{"content":[{"text":"Б-204","type":"text"}],"isError":false,"structuredContent":{"result":"Б-204"}}}`
+
+Видим результат - комната Б-204
+
+![](starter/img/orbit.png)
+
+4`ORBIT`:
+
+`{"jsonrpc":"2.0","id":4,"result":{"content":[{"text":"Клуб не найден","type":"text"}],"isError":false,"structuredContent":{"result":"Клуб не найден"}}}`
+
+Видим, что "Клуб не найден"
+
+![](starter/img/caps_orbit.png)
+
+
 
 ## 10. Вопрос ассистенту
 
