@@ -361,4 +361,14 @@ d1e52ef8e528   ipr-mcp-mcp   "python ./server.py …"   29 seconds ago   Up 26 s
 ## 10. Вопрос ассистенту
 
 - Название клиента и способ подключения к серверу на ВМ (без секретов):
+
+Сервер подключён через `ssh -N -L 127.0.0.1:18000:127.0.0.1:8000 user@VM_IP`
+
 - Запись диалога или скриншоты: вопрос, имя вызванного инструмента, аргументы, результат, итоговый ответ:
+
+![](starter/img/agent.png)
+
+Использовался vs code и github copilot
+
+![](starter/img/vscode-mcp-settings.png)
+![](starter/img/vscode-mcp-config.png)
